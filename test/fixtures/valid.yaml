@@ -1,0 +1,12 @@
+format: skill-manifest/v1
+skills:
+  - id: test-skill
+    name: test-skill
+    version: 1.0.0
+    description: Test skill for validation
+    tags: [test]
+    backends: [claude-code, cursor]
+    dependencies: []
+    conflicts: []
+    commands:
+      install: npx @skills/test install
