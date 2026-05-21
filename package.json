@@ -1,0 +1,45 @@
+{
+  "name": "skill-merge",
+  "version": "1.0.0",
+  "description": "Merge tool for combining multiple AI agent skill sets - conflict detection, diff view, and unified output for different agent backends.",
+  "main": "dist/cli.js",
+  "bin": {
+    "skill-merge": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node dist/cli.js check test/fixtures/valid.yaml && node dist/cli.js list test/fixtures/valid.yaml",
+    "start": "node dist/cli.js"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "skills",
+    "cursor",
+    "claude-code",
+    "codex",
+    "merge"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fuleinist/skill-merge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fuleinist/skill-merge/issues"
+  },
+  "homepage": "https://github.com/fuleinist/skill-merge#readme",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "diff": "^5.2.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/diff": "^5.2.3",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.19.41",
+    "typescript": "^5.3.3"
+  }
+}

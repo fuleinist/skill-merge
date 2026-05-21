@@ -1,0 +1,45 @@
+format: skill-manifest/v1
+skills:
+  - id: bash-helper
+    name: bash-helper
+    version: 1.2.0
+    description: Bash utilities for agent workflows - file globbing, process management, pipe helpers
+    tags: [utils, bash, shell]
+    backends: [claude-code, codex, cursor]
+    dependencies: []
+    conflicts: []
+    commands:
+      install: npx @skills/bash-helper install
+  - id: git-auto-commit
+    name: git-auto-commit
+    version: 2.1.0
+    description: Automatically commit with sensible defaults, auto-staging, conventional commits
+    tags: [git, automation]
+    backends: [claude-code, codex]
+    dependencies:
+      - id: bash-helper
+        version: ">=1.0.0"
+    conflicts: []
+    commands:
+      install: npx @skills/git-auto-commit install
+  - id: file-organizer
+    name: file-organizer
+    version: 1.5.0
+    description: Keep project files organized by type - auto-sort by extension, cleanup empty dirs
+    tags: [files, utils]
+    backends: [claude-code, cursor]
+    dependencies: []
+    conflicts:
+      - file-sorter
+    commands:
+      install: npx @skills/file-organizer install
+  - id: python-helper
+    name: python-helper
+    version: 1.0.0
+    description: Python utilities for data processing, virtualenv management, pip workflows
+    tags: [python, utils]
+    backends: [claude-code, cursor]
+    dependencies: []
+    conflicts: []
+    commands:
+      install: npx @skills/python-helper install

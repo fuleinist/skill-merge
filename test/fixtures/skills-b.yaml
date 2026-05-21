@@ -1,0 +1,22 @@
+format: skill-manifest/v1
+skills:
+  - id: bash-helper
+    name: bash-helper
+    version: 1.2.0
+    description: Enhanced bash utilities for agent workflows
+    tags: [utils, bash, shell, enhanced]
+    backends: [claude-code, codex, cursor]
+    dependencies: []
+    conflicts: []
+    commands:
+      install: npx @skills/bash-helper install
+  - id: python-helper
+    name: python-helper
+    version: 1.0.0
+    description: Python utilities for data processing
+    tags: [python, utils]
+    backends: [claude-code, cursor]
+    dependencies: []
+    conflicts: []
+    commands:
+      install: npx @skills/python-helper install
