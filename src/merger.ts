@@ -42,20 +42,47 @@ export function mergeManifests(filePaths: string[]): MergeResult {
           });
         }
 
-        // Check conflict declarations
-        if (skill.conflicts && skill.conflicts.includes(key)) {
-          conflicts.push({
-            type: 'blocked',
-            skillId: key,
-            message: `${key} declares itself as conflicting`,
-            severity: 'error'
-          });
-        }
       } else {
         seen.set(key, { skill, source: filePath });
         allSkills.push(skill);
         merged.push(`${key}@${skill.version}`);
       }
+    }
+  }
+
+  // Post-processing: check cross-skill conflicts and self-conflicts
+  for (let i = 0; i < allSkills.length; i++) {
+    const a = allSkills[i];
+    for (let j = i + 1; j < allSkills.length; j++) {
+      const b = allSkills[j];
+
+      // a declares conflict with b
+      if (a.conflicts && a.conflicts.includes(b.id)) {
+        conflicts.push({
+          type: 'blocked',
+          skillId: a.id,
+          message: `${a.id} conflicts with ${b.id}`,
+          severity: 'error'
+        });
+      }
+      // b declares conflict with a
+      if (b.conflicts && b.conflicts.includes(a.id)) {
+        conflicts.push({
+          type: 'blocked',
+          skillId: b.id,
+          message: `${b.id} conflicts with ${a.id}`,
+          severity: 'error'
+        });
+      }
+    }
+    // Self-conflict: skill declares conflict with itself
+    if (a.conflicts && a.conflicts.includes(a.id)) {
+      conflicts.push({
+        type: 'blocked',
+        skillId: a.id,
+        message: `${a.id} declares conflict with itself`,
+        severity: 'error'
+      });
     }
   }
 
